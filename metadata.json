@@ -1,0 +1,6 @@
+{
+  "name": "SK AI",
+  "description": "Multilingual voice-controlled personal AI assistant with reasoning, vision, study mode, tasks, research, content studio, and security controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

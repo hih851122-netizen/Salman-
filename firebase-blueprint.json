@@ -1,0 +1,217 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Owner profile, multilingual preferences, voice settings, and security options for SK AI",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["EN", "UR", "ROMAN_URDU", "HI", "AR", "PS_YOUSAFZAI", "PS_KANDAHARI"]
+        },
+        "pashtoDialect": {
+          "type": "string",
+          "enum": ["YOUSAFZAI", "KANDAHARI"]
+        },
+        "speechSpeed": { "type": "number" },
+        "voiceName": { "type": "string" },
+        "responseLength": {
+          "type": "string",
+          "enum": ["CONCISE", "BALANCED", "DETAILED"]
+        },
+        "personalityStyle": {
+          "type": "string",
+          "enum": ["PROFESSIONAL", "FRIENDLY", "TEACHER", "EXECUTIVE"]
+        },
+        "pinEnabled": { "type": "boolean" },
+        "pinHash": { "type": "string" },
+        "biometricEnabled": { "type": "boolean" },
+        "wakeWordEnabled": { "type": "boolean" },
+        "voiceIdEnrolled": { "type": "boolean" },
+        "voiceSignatureHint": { "type": "string" },
+        "avatarStyle": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "ownerName", "preferredLanguage", "pashtoDialect", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "AI conversation thread across chat, voice, research, coding, writing, study, or agent modes",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "mode": {
+          "type": "string",
+          "enum": ["CHAT", "VOICE", "RESEARCH", "CODING", "WRITING", "STUDY", "AGENT", "FINANCE"]
+        },
+        "language": { "type": "string" },
+        "starred": { "type": "boolean" },
+        "summary": { "type": "string" },
+        "lastMessagePreview": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "mode", "language", "starred", "createdAt", "updatedAt"]
+    },
+    "ChatMessageRecord": {
+      "title": "ChatMessageRecord",
+      "description": "Individual message turn inside a conversation thread",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "model", "system"] },
+        "text": { "type": "string" },
+        "language": { "type": "string" },
+        "mode": { "type": "string" },
+        "sourcesJson": { "type": "string" },
+        "confidenceNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "text", "language", "mode", "createdAt"]
+    },
+    "MemoryItem": {
+      "title": "MemoryItem",
+      "description": "User-approved long-term or short-term personal memory item",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "category": {
+          "type": "string",
+          "enum": ["PREFERENCE", "GOAL", "STUDY_PLAN", "PROJECT", "IMPORTANT_DATE", "NOTE", "INSTRUCTION", "CONVERSATION"]
+        },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "importance": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "category", "title", "content", "importance", "createdAt", "updatedAt"]
+    },
+    "TaskItem": {
+      "title": "TaskItem",
+      "description": "Secretary task, reminder, meeting, alarm, habit, diary entry, or goal",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": {
+          "type": "string",
+          "enum": ["TASK", "REMINDER", "MEETING", "ALARM", "HABIT", "DIARY", "GOAL"]
+        },
+        "priority": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH"] },
+        "status": { "type": "string", "enum": ["PENDING", "COMPLETED"] },
+        "dueLabel": { "type": "string" },
+        "alarmHour": { "type": "integer" },
+        "alarmMinute": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "category", "priority", "status", "createdAt", "updatedAt"]
+    },
+    "StudySessionRecord": {
+      "title": "StudySessionRecord",
+      "description": "Study Mode lesson, generated questions, practice quiz, and completion tracking",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "subject": { "type": "string" },
+        "topic": { "type": "string" },
+        "language": { "type": "string" },
+        "explanation": { "type": "string" },
+        "quizJson": { "type": "string" },
+        "scorePercent": { "type": "integer" },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "subject", "topic", "language", "explanation", "scorePercent", "completed", "createdAt", "updatedAt"]
+    },
+    "FinanceEntry": {
+      "title": "FinanceEntry",
+      "description": "Business and finance income, expense, savings, or financial goal record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "entryType": { "type": "string", "enum": ["INCOME", "EXPENSE", "SAVINGS", "GOAL"] },
+        "amount": { "type": "number" },
+        "currency": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "entryType", "amount", "currency", "createdAt", "updatedAt"]
+    },
+    "AgentRunRecord": {
+      "title": "AgentRunRecord",
+      "description": "Autonomous AI agent multi-step task plan and execution log",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "goal": { "type": "string" },
+        "status": { "type": "string", "enum": ["PLANNED", "RUNNING", "AWAITING_APPROVAL", "COMPLETED", "FAILED"] },
+        "stepsJson": { "type": "string" },
+        "resultSummary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "goal", "status", "stepsJson", "createdAt", "updatedAt"]
+    },
+    "ActivityLogRecord": {
+      "title": "ActivityLogRecord",
+      "description": "User-auditable security, call note, and assistant activity log",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "actionType": { "type": "string" },
+        "detail": { "type": "string" },
+        "authorized": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "actionType", "detail", "authorized", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner profile and assistant customization settings"
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "User-scoped AI conversation threads"
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessageRecord" },
+      "description": "Messages inside a user-scoped conversation thread"
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryItem" },
+      "description": "User-approved short-term and long-term memories"
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/TaskItem" },
+      "description": "Tasks, reminders, meetings, alarms, habits, diary, and goals"
+    },
+    "/users/{userId}/studySessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/StudySessionRecord" },
+      "description": "Study Mode lessons, quizzes, and progress"
+    },
+    "/users/{userId}/financeEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/FinanceEntry" },
+      "description": "Business and personal finance ledger entries"
+    },
+    "/users/{userId}/agentRuns/{runId}": {
+      "schema": { "$ref": "#/entities/AgentRunRecord" },
+      "description": "Autonomous agent execution plans and results"
+    },
+    "/users/{userId}/activityLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLogRecord" },
+      "description": "Security and activity history logs"
+    }
+  }
+}
